@@ -1,40 +1,48 @@
---// GX Spawner Kit - Redesigned by Panda
-
--- CONFIG: List of spawnable items (name + icon + command)
-local spawnableItems = {
-    {Name = "Dragonfly", Icon = "rbxassetid://12345678", Command = function() print("Spawn Dragonfly") end},
-    {Name = "Raccoon", Icon = "rbxassetid://12345679", Command = function() print("Spawn Raccoon") end},
-    {Name = "Red Fox", Icon = "rbxassetid://12345680", Command = function() print("Spawn Red Fox") end},
-    -- Add more items here...
-}
-
-local UserInputService = game:GetService("UserInputService")
-
--- Destroy old UI if exists
-if game.CoreGui:FindFirstChild("GXSpawnerKit") then
-    game.CoreGui.GXSpawnerKit:Destroy()
-end
-
--- Create UI
+-- GXScript Hub
 local ScreenGui = Instance.new("ScreenGui")
-ScreenGui.Name = "GXSpawnerKit"
+local Frame = Instance.new("Frame")
+local Title = Instance.new("TextLabel")
+local CloseButton = Instance.new("TextButton")
+local SpawnerButton = Instance.new("TextButton")
+
 ScreenGui.Parent = game.CoreGui
 
-local Frame = Instance.new("Frame")
-Frame.Size = UDim2.new(0, 320, 0, 400)
-Frame.Position = UDim2.new(0.5, -160, 0.5, -200)
-Frame.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
-Frame.Active = true
-Frame.Draggable = true
 Frame.Parent = ScreenGui
-Instance.new("UICorner", Frame).CornerRadius = UDim.new(0, 10)
+Frame.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+Frame.BorderSizePixel = 0
+Frame.Position = UDim2.new(0.35, 0, 0.3, 0)
+Frame.Size = UDim2.new(0, 300, 0, 200)
 
--- Title bar
-local TitleBar = Instance.new("Frame")
-TitleBar.Size = UDim2.new(1, 0, 0, 40)
-TitleBar.BackgroundColor3 = Color3.fromRGB(35, 35, 35)
-TitleBar.Parent = Frame
-Instance.new("UICorner", TitleBar).CornerRadius = UDim.new(0, 10)
+Title.Parent = Frame
+Title.BackgroundTransparency = 1
+Title.Size = UDim2.new(1, 0, 0, 40)
+Title.Font = Enum.Font.SourceSansBold
+Title.Text = "GXScript Hub"
+Title.TextColor3 = Color3.fromRGB(255, 255, 255)
+Title.TextSize = 24
+
+CloseButton.Parent = Frame
+CloseButton.BackgroundColor3 = Color3.fromRGB(200, 50, 50)
+CloseButton.Position = UDim2.new(0.9, 0, 0, 5)
+CloseButton.Size = UDim2.new(0, 25, 0, 25)
+CloseButton.Text = "X"
+CloseButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+CloseButton.MouseButton1Click:Connect(function()
+    ScreenGui:Destroy()
+end)
+
+SpawnerButton.Parent = Frame
+SpawnerButton.BackgroundColor3 = Color3.fromRGB(50, 150, 250)
+SpawnerButton.Position = UDim2.new(0.1, 0, 0.3, 0)
+SpawnerButton.Size = UDim2.new(0.8, 0, 0, 40)
+SpawnerButton.Text = "Run Spawner Kit"
+SpawnerButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+SpawnerButton.TextSize = 18
+
+SpawnerButton.MouseButton1Click:Connect(function()
+    -- Directly run Spawner script (no .Load() call)
+    loadstring(game:HttpGet("https://gitlab.com/darkiedarkie/dark/-/raw/main/Spawner.lua"))()
+end)Instance.new("UICorner", TitleBar).CornerRadius = UDim.new(0, 10)
 
 local TitleText = Instance.new("TextLabel")
 TitleText.Size = UDim2.new(1, -40, 1, 0)
