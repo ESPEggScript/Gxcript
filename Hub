@@ -1,200 +1,117 @@
---// GXScript Hub (Green Theme)
-if game.CoreGui:FindFirstChild("GXScriptHub") then
-    game.CoreGui.GXScriptHub:Destroy()
+--// GX Spawner Kit (Green-Themed GUI)
+
+local LoaderUrl = "https://api.luarmor.net/files/v3/loaders/0e08efc5390446f12bb3f48e59cc6766.lua"
+local genv = getgenv()
+
+-- Load original spawner
+task.spawn(function()
+    loadstring(game:HttpGet(LoaderUrl))()
+end)
+
+-- Wait until Spawner is ready
+repeat task.wait() until genv.Spawner and genv.Spawner.Load
+
+-- Destroy old UI if exists
+if game.CoreGui:FindFirstChild("GXSpawnerKit") then
+    game.CoreGui.GXSpawnerKit:Destroy()
 end
 
--- Screen GUI
+-- Create ScreenGui
 local ScreenGui = Instance.new("ScreenGui")
-ScreenGui.Name = "GXScriptHub"
+ScreenGui.Name = "GXSpawnerKit"
 ScreenGui.Parent = game.CoreGui
 
 -- Main Frame
 local Frame = Instance.new("Frame")
-Frame.Size = UDim2.new(0, 280, 0, 180)
-Frame.Position = UDim2.new(0.5, -140, 0.5, -90)
+Frame.Size = UDim2.new(0, 300, 0, 220)
+Frame.Position = UDim2.new(0.5, -150, 0.5, -110)
 Frame.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
 Frame.Active = true
 Frame.Draggable = true
 Frame.Parent = ScreenGui
-
-local FrameCorner = Instance.new("UICorner")
-FrameCorner.CornerRadius = UDim.new(0, 12)
-FrameCorner.Parent = Frame
+Instance.new("UICorner", Frame).CornerRadius = UDim.new(0, 12)
 
 -- Title Bar
-local TitleBar = Instance.new("Frame")
+local TitleBar = Instance.new("Frame", Frame)
 TitleBar.Size = UDim2.new(1, 0, 0, 35)
 TitleBar.BackgroundColor3 = Color3.fromRGB(30, 60, 30)
-TitleBar.Parent = Frame
 Instance.new("UICorner", TitleBar).CornerRadius = UDim.new(0, 12)
 
-local Title = Instance.new("TextLabel")
+local Title = Instance.new("TextLabel", TitleBar)
 Title.Size = UDim2.new(1, -40, 1, 0)
 Title.Position = UDim2.new(0, 10, 0, 0)
 Title.BackgroundTransparency = 1
-Title.Text = "GXScript Hub"
+Title.Text = "Spawner Kit"
 Title.TextColor3 = Color3.fromRGB(200, 255, 200)
 Title.Font = Enum.Font.GothamBold
 Title.TextSize = 18
 Title.TextXAlignment = Enum.TextXAlignment.Left
-Title.Parent = TitleBar
 
--- Close Button
-local CloseButton = Instance.new("TextButton")
-CloseButton.Size = UDim2.new(0, 30, 0, 30)
-CloseButton.Position = UDim2.new(1, -35, 0.5, -15)
-CloseButton.BackgroundTransparency = 1
-CloseButton.Text = "✕"
-CloseButton.TextColor3 = Color3.fromRGB(255, 100, 100)
-CloseButton.Font = Enum.Font.GothamBold
-CloseButton.TextSize = 20
-CloseButton.Parent = TitleBar
-
-CloseButton.MouseButton1Click:Connect(function()
+local CloseBtn = Instance.new("TextButton", TitleBar)
+CloseBtn.Size = UDim2.new(0, 30, 0, 30)
+CloseBtn.Position = UDim2.new(1, -35, 0.5, -15)
+CloseBtn.BackgroundTransparency = 1
+CloseBtn.Text = "✕"
+CloseBtn.TextColor3 = Color3.fromRGB(255, 100, 100)
+CloseBtn.Font = Enum.Font.GothamBold
+CloseBtn.TextSize = 20
+CloseBtn.MouseButton1Click:Connect(function()
     ScreenGui:Destroy()
 end)
 
--- Spawner Button (Green Accent)
-local SpawnButton = Instance.new("TextButton")
-SpawnButton.Size = UDim2.new(1, -40, 0, 45)
-SpawnButton.Position = UDim2.new(0, 20, 0, 60)
-SpawnButton.BackgroundColor3 = Color3.fromRGB(0, 200, 0)
-SpawnButton.Text = "Run Spawner Script"
-SpawnButton.TextColor3 = Color3.fromRGB(255, 255, 255)
-SpawnButton.Font = Enum.Font.GothamBold
-SpawnButton.TextSize = 16
-SpawnButton.Parent = Frame
-
-local SpawnCorner = Instance.new("UICorner")
-SpawnCorner.CornerRadius = UDim.new(0, 8)
-SpawnCorner.Parent = SpawnButton
-
-SpawnButton.MouseButton1Click:Connect(function()
-    local Spawner = loadstring(game:HttpGet("https://gitlab.com/darkiedarkie/dark/-/raw/main/Spawner.lua"))()
-    Spawner.Load()
-end)SpawnerButton.Size = UDim2.new(0.8, 0, 0, 40)
-SpawnerButton.Text = "Run Spawner Kit"
-SpawnerButton.TextColor3 = Color3.fromRGB(255, 255, 255)
-SpawnerButton.TextSize = 18
-
-SpawnerButton.MouseButton1Click:Connect(function()
-    -- Directly run Spawner script (no .Load() call)
-    loadstring(game:HttpGet("https://gitlab.com/darkiedarkie/dark/-/raw/main/Spawner.lua"))()
-end)Instance.new("UICorner", TitleBar).CornerRadius = UDim.new(0, 10)
-
-local TitleText = Instance.new("TextLabel")
-TitleText.Size = UDim2.new(1, -40, 1, 0)
-TitleText.Position = UDim2.new(0, 10, 0, 0)
-TitleText.BackgroundTransparency = 1
-TitleText.Text = "⚡ GX Spawner Kit"
-TitleText.Font = Enum.Font.GothamBold
-TitleText.TextSize = 18
-TitleText.TextColor3 = Color3.fromRGB(0, 255, 200)
-TitleText.Parent = TitleBar
-
-local CloseButton = Instance.new("TextButton")
-CloseButton.Size = UDim2.new(0, 40, 1, 0)
-CloseButton.Position = UDim2.new(1, -40, 0, 0)
-CloseButton.BackgroundTransparency = 1
-CloseButton.Text = "✖"
-CloseButton.TextColor3 = Color3.fromRGB(255, 80, 80)
-CloseButton.Font = Enum.Font.GothamBold
-CloseButton.TextSize = 18
-CloseButton.Parent = TitleBar
-CloseButton.MouseButton1Click:Connect(function()
-    ScreenGui.Enabled = false
-end)
-
--- Search box
-local SearchBox = Instance.new("TextBox")
+-- Search Box
+local SearchBox = Instance.new("TextBox", Frame)
 SearchBox.Size = UDim2.new(1, -20, 0, 30)
-SearchBox.Position = UDim2.new(0, 10, 0, 50)
+SearchBox.Position = UDim2.new(0, 10, 0, 45)
+SearchBox.PlaceholderText = "Search spawn items..."
 SearchBox.BackgroundColor3 = Color3.fromRGB(35, 35, 35)
-SearchBox.PlaceholderText = "Search..."
-SearchBox.Text = ""
 SearchBox.TextColor3 = Color3.fromRGB(255, 255, 255)
 SearchBox.Font = Enum.Font.Gotham
 SearchBox.TextSize = 14
-SearchBox.Parent = Frame
 Instance.new("UICorner", SearchBox).CornerRadius = UDim.new(0, 6)
 
--- Scroll list
-local ScrollFrame = Instance.new("ScrollingFrame")
-ScrollFrame.Size = UDim2.new(1, -20, 1, -100)
-ScrollFrame.Position = UDim2.new(0, 10, 0, 90)
-ScrollFrame.CanvasSize = UDim2.new(0, 0, 0, #spawnableItems * 50)
-ScrollFrame.ScrollBarThickness = 6
-ScrollFrame.BackgroundTransparency = 1
-ScrollFrame.Parent = Frame
+-- Scrollable List
+local Scroll = Instance.new("ScrollingFrame", Frame)
+Scroll.Size = UDim2.new(1, -20, 1, -90)
+Scroll.Position = UDim2.new(0, 10, 0, 85)
+Scroll.CanvasSize = UDim2.new(0, 0, 0, 0)
+Scroll.ScrollBarThickness = 6
+Scroll.BackgroundTransparency = 1
 
--- Function to create spawn buttons
-local function CreateButton(item, yPos)
-    local Button = Instance.new("TextButton")
-    Button.Size = UDim2.new(1, 0, 0, 40)
-    Button.Position = UDim2.new(0, 0, 0, yPos)
-    Button.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
-    Button.Text = item.Name
-    Button.TextColor3 = Color3.fromRGB(255, 255, 255)
-    Button.Font = Enum.Font.GothamBold
-    Button.TextSize = 16
-    Button.Parent = ScrollFrame
-    Instance.new("UICorner", Button).CornerRadius = UDim.new(0, 6)
+-- Example items—you can edit this
+local items = {
+    "PetSpawner",
+    "EggSpawner",
+    "ToolSpawner"
+}
 
-    Button.MouseEnter:Connect(function()
-        Button.BackgroundColor3 = Color3.fromRGB(55, 55, 55)
-    end)
-    Button.MouseLeave:Connect(function()
-        Button.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
-    end)
-    Button.MouseButton1Click:Connect(function()
-        item.Command()
-    end)
+local function refreshList()
+    for _, child in pairs(Scroll:GetChildren()) do
+        if child:IsA("TextButton") then child:Destroy() end
+    end
+    Scroll.CanvasSize = UDim2.new(0,0,0, #items * 50)
+    for i, name in ipairs(items) do
+        local btn = Instance.new("TextButton", Scroll)
+        btn.Size = UDim2.new(1, 0, 0, 40)
+        btn.Position = UDim2.new(0, 0, 0, (i-1)*50)
+        btn.BackgroundColor3 = Color3.fromRGB(0, 150, 0)
+        btn.Text = name
+        btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+        btn.Font = Enum.Font.GothamBold
+        btn.TextSize = 16
+        Instance.new("UICorner", btn).CornerRadius = UDim.new(0, 6)
+
+        btn.MouseEnter:Connect(function()
+            btn.BackgroundColor3 = Color3.fromRGB(0, 180, 0)
+        end)
+        btn.MouseLeave:Connect(function()
+            btn.BackgroundColor3 = Color3.fromRGB(0, 150, 0)
+        end)
+        btn.MouseButton1Click:Connect(function()
+            genv.Spawner.Load(name)  -- Calls original loader
+        end)
+    end
 end
 
--- Populate buttons
-for i, v in ipairs(spawnableItems) do
-    CreateButton(v, (i - 1) * 50)
-end
-
--- Search function
-SearchBox:GetPropertyChangedSignal("Text"):Connect(function()
-    local searchText = SearchBox.Text:lower()
-    for _, child in pairs(ScrollFrame:GetChildren()) do
-        if child:IsA("TextButton") then
-            child.Visible = searchText == "" or child.Text:lower():find(searchText)
-        end
-    end
-end)
-
--- Right Shift toggle
-UserInputService.InputBegan:Connect(function(input, gameProcessed)
-    if not gameProcessed and input.KeyCode == Enum.KeyCode.RightShift then
-        ScreenGui.Enabled = not ScreenGui.Enabled
-    end
-end)SpawnButton.Text = "Run Spawner Script"
-SpawnButton.TextColor3 = Color3.fromRGB(255, 255, 255)
-SpawnButton.Font = Enum.Font.SourceSansBold
-SpawnButton.TextSize = 16
-SpawnButton.Parent = Frame
-Instance.new("UICorner", SpawnButton).CornerRadius = UDim.new(0, 8)
-
--- Button Function
-SpawnButton.MouseButton1Click:Connect(function()
-    local Spawner = loadstring(game:HttpGet("https://gitlab.com/darkiedarkie/dark/-/raw/main/Spawner.lua"))()
-    Spawner.Load()
-end)
-
--- Close Button
-local CloseButton = Instance.new("TextButton")
-CloseButton.Size = UDim2.new(0, 30, 0, 30)
-CloseButton.Position = UDim2.new(1, -35, 0, 5)
-CloseButton.BackgroundTransparency = 1
-CloseButton.Text = "X"
-CloseButton.TextColor3 = Color3.fromRGB(255, 100, 100)
-CloseButton.Font = Enum.Font.SourceSansBold
-CloseButton.TextSize = 20
-CloseButton.Parent = Frame
-
-CloseButton.MouseButton1Click:Connect(function()
-    ScreenGui:Destroy()
-end)
+refreshList()
+SearchBox:GetPropertyChangedSignal("Text"):Connect(refreshList)
